@@ -13,7 +13,9 @@ using HandyHotbarHelper.Windows;
 
 namespace HandyHotbarHelper;
 
-public unsafe class Plugin : IDalamudPlugin
+// ReSharper disable once ClassNeverInstantiated.Global
+// ReSharper disable once UnusedType.Global
+public sealed unsafe class Plugin : IDalamudPlugin
 {
 	private const string CommandName = "/hhh";
 	private readonly WindowSystem _windowSystem;

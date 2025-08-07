@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Textures;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
@@ -6,12 +7,11 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
-using ImGuiNET;
 using ValueType = FFXIVClientStructs.FFXIV.Component.GUI.ValueType;
 
 namespace HandyHotbarHelper.Windows;
 
-public class ActionMenuWindow : Window
+internal sealed class ActionMenuWindow : Window
 {
 	private readonly Plugin _plugin;
 	public Vector2 AddonPosition;
@@ -56,7 +56,7 @@ public class ActionMenuWindow : Window
 			return;
 
 		var hotbars =
-			(hotbarModule->CrossHotbarFlags & CrossHotbarFlags.Active) == 0
+			(hotbarModule->CrossHotbarFlags & CrossHotbarFlags.Active) != CrossHotbarFlags.Active
 				? hotbarModule->StandardHotbars
 				: hotbarModule->CrossHotbars;
 
@@ -185,10 +185,10 @@ public class ActionMenuWindow : Window
 			var tex = Services.TextureProvider.GetFromGameIcon(
 				new GameIconLookup(MissingActions[i].IconId)
 			);
-			var wrap = tex.GetWrapOrEmpty();
+			using var wrap = tex.GetWrapOrEmpty();
 			var str = MissingActions[i].DisplayString.ToString().Trim();
 			var scaledIconSize = wrap.Size / 2.0f;
-			ImGui.Image(wrap.ImGuiHandle, scaledIconSize);
+			ImGui.Image(wrap.Handle, scaledIconSize);
 			ImGui.SameLine();
 			ImGui.SetCursorPosY(
 				ImGui.GetCursorPosY()

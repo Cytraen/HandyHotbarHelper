@@ -4,7 +4,7 @@ using Dalamud.Plugin.Services;
 
 namespace HandyHotbarHelper;
 
-public class Services
+internal sealed class Services
 {
 	[PluginService]
 	public static IDalamudPluginInterface PluginInterface { get; private set; } = null!;

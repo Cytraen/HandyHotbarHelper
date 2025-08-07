@@ -1,11 +1,16 @@
-﻿<Project Sdk="Dalamud.NET.Sdk/12.0.2">
+﻿<Project Sdk="Dalamud.NET.Sdk/13.0.0">
 	<PropertyGroup>
 		<ImplicitUsings>enable</ImplicitUsings>
-		<Version>0.1.1</Version>
+		<Authors>Cytraen</Authors>
+		<Version>0.1.2</Version>
+		<RepositoryUrl>https://github.com/Cytraen/HandyHotbarHelper/</RepositoryUrl>
+		<Use_Dalamud_Newtonsoft_Json>false</Use_Dalamud_Newtonsoft_Json>
 	</PropertyGroup>
-
-	<Target Name="CopyIconToDebugOutput" AfterTargets="Build"
-		Condition="'$(Configuration)' == 'Debug'">
+	<Target
+		Name="CopyIconToDebugOutput"
+		AfterTargets="Build"
+		Condition="'$(Configuration)' == 'Debug'"
+	>
 		<Copy SourceFiles="icon.png" DestinationFolder="$(OutDir)/images/" />
 	</Target>
 </Project>

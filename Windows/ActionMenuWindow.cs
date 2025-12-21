@@ -22,11 +22,12 @@ internal sealed class ActionMenuWindow : Window
 		: base("Handy Hotbar Helper")
 	{
 		_plugin = plugin;
-		Size = Vector2.Zero;
+
 		SizeConstraints = new WindowSizeConstraints();
 		ShowCloseButton = false;
 		ForceMainWindow = true;
-		Flags =
+
+		Flags |=
 			ImGuiWindowFlags.NoMove
 			| ImGuiWindowFlags.AlwaysAutoResize
 			| ImGuiWindowFlags.NoCollapse

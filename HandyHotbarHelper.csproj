@@ -1,8 +1,8 @@
-﻿<Project Sdk="Dalamud.NET.Sdk/13.0.0">
+<Project Sdk="Dalamud.NET.Sdk/14.0.1">
 	<PropertyGroup>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Authors>Cytraen</Authors>
-		<Version>0.1.2</Version>
+		<Version>0.1.3</Version>
 		<RepositoryUrl>https://github.com/Cytraen/HandyHotbarHelper/</RepositoryUrl>
 		<Use_Dalamud_Newtonsoft_Json>false</Use_Dalamud_Newtonsoft_Json>
 	</PropertyGroup>

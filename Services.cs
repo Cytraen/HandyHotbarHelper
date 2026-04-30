@@ -13,6 +13,9 @@ internal sealed class Services
 	public static IClientState ClientState { get; private set; } = null!;
 
 	[PluginService]
+	public static IObjectTable ObjectTable { get; private set; } = null!;
+
+	[PluginService]
 	public static ICommandManager CommandManager { get; private set; } = null!;
 
 	[PluginService]

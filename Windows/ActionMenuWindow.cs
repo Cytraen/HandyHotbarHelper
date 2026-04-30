@@ -7,7 +7,7 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
-using ValueType = FFXIVClientStructs.FFXIV.Component.GUI.ValueType;
+using AtkValueType = FFXIVClientStructs.FFXIV.Component.GUI.AtkValueType;
 
 namespace HandyHotbarHelper.Windows;
 
@@ -98,7 +98,7 @@ internal sealed class ActionMenuWindow : Window
 		{
 			var atkValuesIndex = 16 + i * 8;
 			var actionAtkValue = addon->AtkValuesSpan[atkValuesIndex];
-			if (actionAtkValue.Type != ValueType.UInt)
+			if (actionAtkValue.Type != AtkValueType.UInt)
 				break;
 			if ((addon->AtkValuesSpan[atkValuesIndex + 4].UInt & 0x100) != 0)
 				continue;

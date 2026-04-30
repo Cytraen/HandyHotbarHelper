@@ -103,7 +103,7 @@ public sealed unsafe class Plugin : IDalamudPlugin
 			addon->GetScaledHeight(true)
 		);
 
-		_actionMenuWindow.SizeConstraints = new Window.WindowSizeConstraints
+		_actionMenuWindow.SizeConstraints = new WindowSizeConstraints
 		{
 			MinimumSize = _actionMenuWindow.SizeConstraints?.MinimumSize ?? Vector2.Zero,
 			MaximumSize = new Vector2(float.MaxValue, addon->GetScaledHeight(true)),
@@ -122,7 +122,7 @@ public sealed unsafe class Plugin : IDalamudPlugin
 			if (
 				atkMgr == null
 				|| playerState == null
-				|| Services.ClientState.LocalPlayer?.ClassJob.ValueNullable?.ExpArrayIndex
+				|| Services.ObjectTable.LocalPlayer?.ClassJob.ValueNullable?.ExpArrayIndex
 					is not { } expArrayIndex
 			)
 			{
